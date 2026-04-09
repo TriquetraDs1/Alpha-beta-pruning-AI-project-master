@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Connect 4 against a smart AI powered by the Minimax algorithm with Alpha-Beta Pruning." />
+  <title>Connect 4 — AI Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Background decoration ===== -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ===== Page wrapper (two-column grid) ===== -->
+  <div class="page-wrapper">
+
+    <!-- ══════════════════════════════════════════
+         LEFT COLUMN — Game
+    ══════════════════════════════════════════ -->
+    <main class="game-col">
+
+      <!-- Header -->
+      <header class="header">
+        <h1 class="title">Connect<span class="accent"> 4</span></h1>
+        <p class="subtitle">Human vs AI &mdash; Minimax &amp; Alpha-Beta Pruning</p>
+      </header>
+
+      <!-- Status bar -->
+      <section class="status-bar" aria-live="polite" aria-atomic="true">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-text" id="statusText">Your Turn</span>
+      </section>
+
+      <!-- Ghost-piece preview row -->
+      <div class="ghost-row" id="ghostRow" aria-hidden="true">
+        <div class="ghost-cell" id="ghost-0"></div>
+        <div class="ghost-cell" id="ghost-1"></div>
+        <div class="ghost-cell" id="ghost-2"></div>
+        <div class="ghost-cell" id="ghost-3"></div>
+        <div class="ghost-cell" id="ghost-4"></div>
+        <div class="ghost-cell" id="ghost-5"></div>
+        <div class="ghost-cell" id="ghost-6"></div>
+      </div>
+
+      <!-- Game Board -->
+      <section class="board-wrapper" role="region" aria-label="Connect 4 game board">
+        <div class="board" id="board"></div>
+      </section>
+
+      <!-- Score & Controls -->
+      <section class="controls">
+        <div class="scoreboard">
+          <div class="score-card player">
+            <span class="score-label">You</span>
+            <span class="score-value" id="scorePlayer">0</span>
+          </div>
+          <div class="score-card draw">
+            <span class="score-label">Draws</span>
+            <span class="score-value" id="scoreDraws">0</span>
+          </div>
+          <div class="score-card ai">
+            <span class="score-label">AI</span>
+            <span class="score-value" id="scoreAI">0</span>
+          </div>
+        </div>
+
+        <button class="btn-restart" id="restartBtn" aria-label="Restart the game">
+          &#x21BA; Restart Game
+        </button>
+      </section>
+
+    </main>
+
+    <!-- ══════════════════════════════════════════
+         RIGHT COLUMN — AI Brain Dashboard
+    ══════════════════════════════════════════ -->
+    <aside class="dashboard" aria-label="AI Analytics Dashboard">
+
+      <!-- Dashboard header -->
+      <div class="dash-header">
+        <div class="dash-icon" aria-hidden="true">&#129504;</div>
+        <div>
+          <h2 class="dash-title">AI Brain</h2>
+          <p class="dash-subtitle">Analytics &amp; Complexity</p>
+        </div>
+        <!-- live indicator dot -->
+        <div class="live-badge" id="liveBadge">
+          <span class="live-dot"></span>LIVE
+        </div>
+      </div>
+
+      <!-- ── Section A: Theoretical Complexity ── -->
+      <section class="dash-section">
+        <h3 class="dash-section-title">
+          <span class="section-icon">&#x1D70E;</span> Theoretical Complexity
+        </h3>
+
+        <div class="complexity-block">
+          <div class="complexity-row">
+            <span class="comp-label">Algorithm</span>
+            <span class="comp-value algo-tag">Minimax + &alpha;&beta; Pruning</span>
+          </div>
+
+          <div class="complexity-divider"></div>
+
+          <!-- Time Complexity -->
+          <div class="comp-group-label">Time Complexity</div>
+
+          <div class="complexity-row">
+            <span class="comp-label">Worst Case</span>
+            <span class="comp-value mono">
+              O(b<sup>d</sup>)
+            </span>
+          </div>
+          <div class="comp-tooltip">
+            With no pruning — explores every branch fully.
+          </div>
+
+          <div class="complexity-row">
+            <span class="comp-label">Best Case</span>
+            <span class="comp-value mono highlight-green">
+              O(b<sup>d/2</sup>)
+            </span>
+          </div>
+          <div class="comp-tooltip">
+            Perfect move ordering lets pruning halve the effective depth.
+          </div>
+
+          <div class="comp-footnote">
+            <strong>b</strong> = branching factor (~7 columns) &nbsp;|&nbsp;
+            <strong>d</strong> = search depth (currently <span id="footDepth">6</span>)
+          </div>
+
+          <div class="complexity-divider"></div>
+
+          <!-- Space Complexity -->
+          <div class="comp-group-label">Space Complexity</div>
+
+          <div class="complexity-row">
+            <span class="comp-label">Call Stack</span>
+            <span class="comp-value mono highlight-blue">O(d)</span>
+          </div>
+          <div class="comp-tooltip">
+            Linear with depth — only one path from root to leaf is held in
+            memory at any time (recursive call stack).
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Section B: Real-Time Move Metrics ── -->
+      <section class="dash-section">
+        <h3 class="dash-section-title">
+          <span class="section-icon">&#x26A1;</span> Last Move Metrics
+        </h3>
+
+        <div class="metrics-grid">
+
+          <!-- Search Depth -->
+          <div class="metric-card">
+            <div class="metric-icon">&#x1F50D;</div>
+            <div class="metric-body">
+              <div class="metric-label">Search Depth</div>
+              <div class="metric-value" id="metricDepth">—</div>
+              <div class="metric-unit">levels</div>
+            </div>
+          </div>
+
+          <!-- Nodes Evaluated -->
+          <div class="metric-card">
+            <div class="metric-icon">&#x1F9EE;</div>
+            <div class="metric-body">
+              <div class="metric-label">Nodes Evaluated</div>
+              <div class="metric-value" id="metricNodes">—</div>
+              <div class="metric-unit">board states</div>
+            </div>
+          </div>
+
+          <!-- Execution Time -->
+          <div class="metric-card">
+            <div class="metric-icon">&#x23F1;</div>
+            <div class="metric-body">
+              <div class="metric-label">Execution Time</div>
+              <div class="metric-value" id="metricTime">—</div>
+              <div class="metric-unit">milliseconds</div>
+            </div>
+          </div>
+
+          <!-- AI Confidence Score -->
+          <div class="metric-card">
+            <div class="metric-icon">&#x1F9E0;</div>
+            <div class="metric-body">
+              <div class="metric-label">Heuristic Score</div>
+              <div class="metric-value" id="metricScore">—</div>
+              <div class="metric-unit">evaluation units</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pruning efficiency bar -->
+        <div class="pruning-bar-wrap">
+          <div class="pruning-bar-label">
+            <span>Pruning Efficiency</span>
+            <span id="pruningPct">—</span>
+          </div>
+          <div class="pruning-bar-track">
+            <div class="pruning-bar-fill" id="pruningFill" style="width:0%"></div>
+          </div>
+          <div class="comp-tooltip">
+            Estimated % of branches skipped by Alpha-Beta cutoffs
+            vs worst-case b<sup>d</sup> nodes.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── Move History log ── -->
+      <section class="dash-section">
+        <h3 class="dash-section-title">
+          <span class="section-icon">&#x1F4CB;</span> Move History
+        </h3>
+        <div class="move-log" id="moveLog">
+          <div class="move-log-empty">No moves yet. Make your first move!</div>
+        </div>
+      </section>
+
+    </aside>
+
+  </div><!-- /.page-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
