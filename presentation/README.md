@@ -8,7 +8,11 @@ security engagement report to a non-technical audience (e.g. your manager).
 | File | What it is | How to use |
 |------|-----------|------------|
 | **`red-team-assessment-deck.html`** | 19-slide presentation deck. Dark "security ops" theme, fully self-contained (no internet needed). | Double-click to open in any browser. Press **`F`** for fullscreen and present. |
+| **`Red-Team-Assessment-Deck.pptx`** | Ready-made PowerPoint (16:9). Each slide is a full-bleed render of the deck, with **presenter notes** (the talk track) in the notes pane. | Open in PowerPoint / Google Slides / Keynote. Use Presenter View to see the notes. |
+| **`red-team-assessment-deck.pdf`** | Ready-made PDF, one slide per page (landscape). | Email/print handout, or present from any PDF viewer. |
 | **`briefing-talk-track.html`** | Presenter briefing: 20-second pitch, key numbers, slide-by-slide talk track, likely boss questions with answers, and a plain-English glossary. | Read this **first** to prep. Prints cleanly to PDF (`Ctrl/Cmd+P`). |
+
+> **Branding:** the cover uses a clean "63 SATS" wordmark lockup. The official logo from 63sats.com could not be fetched from this environment (outbound network is restricted). To swap in the real logo, replace the inline `<svg class="logo-mark">` on the cover slide of the HTML with an `<img>` of the official asset, then re-export the PDF/PPTX.
 
 ## Presenting the deck
 

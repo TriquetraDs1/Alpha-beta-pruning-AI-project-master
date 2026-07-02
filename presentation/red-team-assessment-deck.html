@@ -215,10 +215,13 @@ ul.clean.g li::before{background:var(--good)}
     radial-gradient(760px 480px at 12% 96%, rgba(74,163,255,0.12), transparent 60%),
     linear-gradient(180deg,#0b1220,#070a11);
 }
-.cover .brandrow{display:flex; align-items:center; gap:14px; margin-bottom:34px}
+.cover .brandrow{display:flex; align-items:center; gap:15px; margin-bottom:34px}
 .logo{width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
   background:linear-gradient(135deg,var(--cyan),var(--blue)); color:#04121a; font-weight:900; font-size:22px}
-.cover .who{font-size:16px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.logo-mark{width:52px; height:52px; flex:0 0 52px; filter:drop-shadow(0 6px 16px rgba(47,227,208,.28))}
+.wordmark{font-size:23px; font-weight:800; letter-spacing:.02em; color:#fff; line-height:1}
+.wordmark b{background:linear-gradient(120deg,var(--cyan),var(--blue)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.cover .who{font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-top:5px}
 .cover h1{font-size:74px; line-height:1.0; margin:8px 0 22px}
 .cover .strap{font-size:24px; color:var(--ink-soft); max-width:60ch; line-height:1.45}
 .metarow{display:flex; gap:40px; margin-top:44px; flex-wrap:wrap}
@@ -271,8 +274,21 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
   <section class="slide cover active" data-title="Title">
     <div class="badge-auth">✓ Authorized · Isolated Lab</div>
     <div class="brandrow">
-      <div class="logo">63</div>
-      <div class="who">63 SATS · Cyber Security Force — VAPT</div>
+      <svg class="logo-mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="63 SATS">
+        <defs>
+          <linearGradient id="lg63" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2fe3d0"/><stop offset="1" stop-color="#4aa3ff"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="49" height="49" rx="14" fill="#0c1320" stroke="url(#lg63)" stroke-width="1.6"/>
+        <path d="M26 8 L40 13 V25 C40 34 33.5 40.5 26 44 C18.5 40.5 12 34 12 25 V13 Z" fill="url(#lg63)" opacity="0.14"/>
+        <path d="M26 8 L40 13 V25 C40 34 33.5 40.5 26 44 C18.5 40.5 12 34 12 25 V13 Z" stroke="url(#lg63)" stroke-width="1.6" fill="none"/>
+        <text x="26" y="30.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="16.5" font-weight="800" fill="#fff">63</text>
+      </svg>
+      <div>
+        <div class="wordmark">63<b>SATS</b></div>
+        <div class="who">Cyber Security Force · VAPT</div>
+      </div>
     </div>
     <h1>Red Team Security<br>Assessment</h1>
     <div class="strap">From first network scan to full remote control of a domain workstation — <b>and what it takes to stop it.</b> Wave One &amp; Wave Two engagement report.</div>
