@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing &amp; Talk Track — Red Team Assessment</title>
+<style>
+:root{
+  --ink:#12161d; --soft:#3c4553; --muted:#6b7482; --line:#e6e8ee;
+  --bg:#f6f7f9; --card:#ffffff; --cyan:#0b8f9e; --blue:#2a6bd6;
+  --danger:#c62a2a; --warn:#a76a00; --good:#127a3e; --violet:#5b46c9;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6}
+.wrap{max-width:920px; margin:0 auto; padding:48px 28px 90px}
+header.hero{background:linear-gradient(135deg,#0b1220,#12233a); color:#fff; border-radius:20px; padding:38px 40px; margin-bottom:34px; position:relative; overflow:hidden}
+header.hero::after{content:""; position:absolute; right:-40px; top:-40px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(43,213,199,.35),transparent 70%)}
+header .tag{font-size:14px; letter-spacing:.16em; text-transform:uppercase; color:#5bd7c9; font-weight:700}
+header h1{font-size:34px; margin:10px 0 8px; line-height:1.1}
+header p{font-size:18px; color:#c8d3e2; max-width:60ch; margin:0}
+header .meta{display:flex; gap:26px; flex-wrap:wrap; margin-top:20px; font-size:15px; color:#9fb0c6}
+header .meta b{color:#fff}
+
+h2.sec{font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); font-weight:800; margin:40px 0 16px; padding-bottom:8px; border-bottom:2px solid var(--line)}
+
+.pitch{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--cyan); border-radius:12px; padding:22px 26px; font-size:20px; line-height:1.55}
+.pitch b{color:var(--ink)}
+
+.numbers{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.numbers .n{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.numbers .n .v{font-size:30px; font-weight:800; color:var(--blue); line-height:1; font-variant-numeric:tabular-nums}
+.numbers .n .v.r{color:var(--danger)}.numbers .n .v.g{color:var(--good)}
+.numbers .n .l{font-size:14px; color:var(--muted); margin-top:8px; font-weight:600}
+
+.track{counter-reset:step}
+.step{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px 18px 60px; position:relative; margin-bottom:12px}
+.step::before{counter-increment:step; content:counter(step); position:absolute; left:16px; top:18px; width:30px; height:30px; border-radius:8px;
+  background:var(--ink); color:#fff; font-weight:800; font-size:15px; display:grid; place-items:center}
+.step .st{font-weight:800; font-size:17px; margin-bottom:4px}
+.step .say{color:var(--soft)}
+.step .say .q{color:var(--muted); font-style:italic}
+
+.qa{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px 22px; margin-bottom:0}
+.qa details{border-bottom:1px solid var(--line); padding:14px 0}
+.qa details:last-child{border-bottom:none}
+.qa summary{font-weight:700; cursor:pointer; font-size:17px; list-style:none; display:flex; gap:10px; align-items:baseline}
+.qa summary::before{content:"Q"; color:var(--danger); font-weight:900; font-size:14px}
+.qa summary::-webkit-details-marker{display:none}
+.qa p{margin:10px 0 2px 24px; color:var(--soft)}
+.qa p::before{content:"A  "; color:var(--good); font-weight:900}
+
+.gloss{columns:2; column-gap:26px}
+.gloss .t{break-inside:avoid; margin-bottom:12px; font-size:15.5px}
+.gloss .t b{color:var(--ink)} .gloss .t .term{color:var(--violet); font-family:var(--mono); font-weight:700}
+
+.mono{font-family:var(--mono); background:#eef0f4; padding:1px 6px; border-radius:5px; font-size:.92em}
+.tip{font-size:14px; color:var(--muted); margin-top:6px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.flag{background:#fff7ed; border:1px solid #f0d9b5; border-radius:12px; padding:16px 20px; color:#7a4b00; font-size:15.5px}
+
+@media(max-width:680px){.numbers,.two{grid-template-columns:1fr 1fr}.gloss{columns:1}}
+@media print{body{background:#fff}.wrap{max-width:none} header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact} .qa details{ } .step,.qa,.pitch,.numbers .n,.flag{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="tag">Presenter Briefing · read this first</div>
+    <h1>Red Team Assessment — Talk Track</h1>
+    <p>Everything you need to present the deck confidently and answer your boss's questions — the story, the numbers, the jargon, and the likely follow-ups.</p>
+    <div class="meta"><span><b>Deck:</b> 21 slides · ~9–11 min</span><span><b>Waves:</b> One (done) + Two (planned roadmap)</span><span><b>Target:</b> corp.local, isolated lab</span></div>
+  </header>
+
+  <h2 class="sec">The 20-second pitch (memorize this)</h2>
+  <div class="pitch">
+    “I built an Active Directory lab and attacked it the way a real intruder would. In <b>under four minutes</b>, I went from a network scan to <b>full remote control</b> of a Windows workstation — and Windows Defender never noticed, because the machine <b>wasn't even logging what programs ran</b>. The good news: <b>four low-cost fixes</b> close the whole gap. Wave Two — which I haven't run yet — maps where an attacker would go next, so we can fix it before they find it.”
+  </div>
+
+  <h2 class="sec">The numbers you must know cold</h2>
+  <div class="numbers">
+    <div class="n"><div class="v r">&lt; 4 min</div><div class="l">Scan → live C2 session</div></div>
+    <div class="n"><div class="v r">0</div><div class="l">Antivirus alerts</div></div>
+    <div class="n"><div class="v r">65,533</div><div class="l">Ports the client firewall blocked</div></div>
+    <div class="n"><div class="v g">4</div><div class="l">Fixes that close the gap</div></div>
+    <div class="n"><div class="v">3&times;</div><div class="l">Times the implant ran, unlogged</div></div>
+    <div class="n"><div class="v">~2 min</div><div class="l">To build the implant</div></div>
+    <div class="n"><div class="v g">3</div><div class="l">Defenses that held (least-priv, SMB signing, inbound FW)</div></div>
+    <div class="n"><div class="v">4688</div><div class="l">The log that was silent (process creation)</div></div>
+  </div>
+
+  <h2 class="sec">Slide-by-slide talk track</h2>
+  <div class="track">
+    <div class="step"><div class="st">Title</div><div class="say">Warm open. “This is my red-team engagement on an AD lab I built myself. Wave One — getting in — is done; Wave Two is the roadmap. All in an isolated, authorized lab.”</div></div>
+    <div class="step"><div class="st">Before we start (author's note)</div><div class="say">Be honest and human. “I'm an intern, not a certified pentester. This is a learning project in my own lab — no real systems, ever. I'll flag clearly what was done vs. planned.” This candour <b>earns trust</b> for everything after.</div></div>
+    <div class="step"><div class="st">The bottom line</div><div class="say">Lead with impact, not method. “One person, one file — and I was inside. Under four minutes, zero AV alerts.” Let the four numbers land.</div></div>
+    <div class="step"><div class="st">At a glance</div><div class="say">Set scope. “Sealed, authorized lab. Wave One is what I actually ran; Wave Two is planned. Purple Team — every attack, I also checked the logs.”</div></div>
+    <div class="step"><div class="st">Kill chain</div><div class="say">Walk the four boxes left to right. Key line: “Inbound was locked down, so I pivoted to the one door left — getting the user to run the file.”</div></div>
+    <div class="step"><div class="st">Recon</div><div class="say">Two takeaways: the DC <b>leaked the domain name</b> for free; the workstation firewall was actually <b>strong</b> — which is why I couldn't break in remotely.</div></div>
+    <div class="step"><div class="st">Payload &amp; delivery</div><div class="say">“I built an unsigned implant and the user downloaded and ran it from Downloads. It called home in seconds.” This is the <b>#1 real-world entry vector</b>.</div></div>
+    <div class="step"><div class="st">Control</div><div class="say">“<span class="mono">whoami</span> came back as CORP\jdoe — full command execution as the real user, over an encrypted channel.”</div></div>
+    <div class="step"><div class="st">The detection gap ★</div><div class="say"><b>The key slide — slow down, make it personal.</b> “Defender had no record of the file, and the Security log was empty because Windows doesn't audit process creation by default. This is the finding I keep coming back to.”</div></div>
+    <div class="step"><div class="st">Business risk</div><div class="say">Translate to scope: every workstation, file shares, email, anything AD controls. “<b>Under 4 minutes to compromise; indefinite to detect.</b>”</div></div>
+    <div class="step"><div class="st">What held</div><div class="say">Be balanced, not alarmist. “Three things genuinely worked: least privilege, SMB signing, and the inbound firewall. The gaps were egress and logging.”</div></div>
+    <div class="step"><div class="st">Top 4 recommendations</div><div class="say">Ordered by easy-vs-impact. #1 (process logging) is <b>free</b>. Emphasize: “None of these require new budget.”</div></div>
+    <div class="step"><div class="st">How the fixes work</div><div class="say">“The same attack, blocked three different ways — AppLocker stops it running, Sysmon sees it, egress filtering cuts its phone-home.”</div></div>
+    <div class="step"><div class="st">Risk heatmap</div><div class="say">Point to the red top-right: “The two highest-risk findings are no-logging and unsigned-execution — both closed by fixes #1 and #2.”</div></div>
+    <div class="step"><div class="st">Wave Two intro</div><div class="say"><b>Say it plainly:</b> “I haven't run any of this yet — it's the plan. Wave One gave me the foothold; here's where an attacker would go next, and the defenses I'd build alongside.”</div></div>
+    <div class="step"><div class="st">Wave Two · the plan</div><div class="say">Walk the escalation path: map paths (BloodHound) → steal a hash → dump creds → take the domain. Repeat: “None of this ran in Wave One — most of it needs a privileged foothold first.”</div></div>
+    <div class="step"><div class="st">Wave Two · first two moves</div><div class="say">“Why these two first? Both work from just a standard user — exactly the foothold I proved. BloodHound tells me where to aim; AS-REP Roasting is the quick credential win.” (Explaining the technique, not claiming a result.)</div></div>
+    <div class="step"><div class="st">Wave Two defenses</div><div class="say">Pair attack with defense. “Each technique has a detection rule and a one-script fix — including ready-made Splunk and Sentinel queries.”</div></div>
+    <div class="step"><div class="st">Lessons learned</div><div class="say">The three that stuck: <b>default isn't secure</b>, <b>a firewall is only half the story</b>, <b>the Downloads folder is the front line</b>. Say what surprised you.</div></div>
+    <div class="step"><div class="st">Acknowledgments</div><div class="say">Be sincere. Thank 63 SATS &amp; the CSF team for the opportunity and mentorship, and the open-source tools this stood on. Own any mistakes, invite feedback. <i>(Add a mentor's name here if you'd like — see note below.)</i></div></div>
+    <div class="step"><div class="st">Close</div><div class="say">Warm and confident. “Small changes, outsized protection. The fixes are cheap; the risk without them isn't. Happy to dig into any of it.”</div></div>
+  </div>
+
+  <h2 class="sec">Questions your boss will probably ask</h2>
+  <div class="qa">
+    <details open><summary>Was any of this done on real/production systems?</summary><p>No — everything ran in a sealed, host-only lab (<span class="mono">192.168.56.0/24</span>) with no internet route and fully authorized. No real systems or data were involved.</p></details>
+    <details><summary>If Defender missed it, is our antivirus useless?</summary><p>Not useless — but signature-based AV can't catch a freshly built, unknown implant. That's exactly why the recommendations add <b>behaviour-based</b> layers: process logging, application control, and egress filtering.</p></details>
+    <details><summary>What's the single most important fix?</summary><p>Turn on <b>Audit Process Creation</b> domain-wide and forward it to something that's monitored. It's essentially free (one Group Policy change) and it's what turned the attack from invisible to fully visible in my test.</p></details>
+    <details><summary>How much will this cost / how hard is it?</summary><p>The top fixes use tools already built into Windows and Active Directory — AppLocker, Group Policy, the host firewall, and free Sysmon. The main cost is configuration time and having someone watch the logs, not new licenses.</p></details>
+    <details><summary>Could a real attacker actually get a user to run a file?</summary><p>Yes — it's the most common initial-access method in real breaches (phishing attachments, fake installers). That's why blocking execution from Downloads/Temp is so effective: it removes the payoff.</p></details>
+    <details><summary>Did you actually run Wave Two?</summary><p>No — and I'm careful to say so. Wave Two (BloodHound, AS-REP Roasting, and beyond) is the <b>documented roadmap</b> for the next phase. Most of it needs a privileged foothold first. The deck shows the plan and the defenses I'd build alongside it, not results.</p></details>
+    <details><summary>How is Wave Two different from Wave One?</summary><p>Wave One = getting a foothold (initial access) — that's the work I actually did. Wave Two = what an attacker does <i>after</i>: mapping the domain and stealing credentials to escalate. It's planned, not executed.</p></details>
+    <details><summary>Is this a certified penetration test?</summary><p>No — it's a self-built intern learning project written in the style of a real report. The methodology mirrors professional VAPT, but it's not a formal certified assessment.</p></details>
+  </div>
+
+  <h2 class="sec">Jargon → plain English (glossary)</h2>
+  <div class="gloss">
+    <div class="t"><span class="term">C2</span> — Command &amp; Control. The attacker's remote-control channel to the compromised machine.</div>
+    <div class="t"><span class="term">Sliver</span> — The C2 tool used; its “implant” is the malware that phones home.</div>
+    <div class="t"><span class="term">mTLS</span> — Mutual TLS: the encrypted channel the implant used, so traffic looked normal.</div>
+    <div class="t"><span class="term">AD / DC</span> — Active Directory / Domain Controller: the server that manages all users and logins.</div>
+    <div class="t"><span class="term">GPO</span> — Group Policy Object: a way to push one setting to every domain computer at once.</div>
+    <div class="t"><span class="term">SIEM</span> — Software that collects all logs in one place and searches them (e.g. Splunk, Sentinel).</div>
+    <div class="t"><span class="term">EDR</span> — Endpoint Detection &amp; Response: “smart antivirus” that watches behaviour, not just signatures.</div>
+    <div class="t"><span class="term">AppLocker</span> — Built-in Windows control that blocks programs from running in chosen folders.</div>
+    <div class="t"><span class="term">Sysmon</span> — Free Microsoft tool that logs detailed process and network activity.</div>
+    <div class="t"><span class="term">Egress filtering</span> — Blocking outbound traffic, so malware can't phone home.</div>
+    <div class="t"><span class="term">Event 4688</span> — The Windows log entry created when a new program starts (off by default).</div>
+    <div class="t"><span class="term">Event 4768</span> — Kerberos ticket request log; key to spotting AS-REP Roasting.</div>
+    <div class="t"><span class="term">BloodHound</span> — Maps AD permissions into a graph to find attack paths to admin.</div>
+    <div class="t"><span class="term">AS-REP Roasting</span> — Grabbing a login hash for an account with pre-auth off, then cracking it offline.</div>
+    <div class="t"><span class="term">Pre-authentication</span> — A Kerberos check that proves you know the password before the server responds. Off = vulnerable.</div>
+    <div class="t"><span class="term">Least privilege</span> — Giving accounts only the access they need. It held up in this test.</div>
+    <div class="t"><span class="term">MITRE ATT&amp;CK</span> — Industry catalog of attacker techniques; each step maps to one.</div>
+    <div class="t"><span class="term">Purple Team</span> — Red (attack) + Blue (defense) working together to improve detection.</div>
+  </div>
+
+  <div class="flag" style="margin-top:34px">
+    <b>Delivery tips:</b> Open the deck full-screen (press <span class="mono">F</span>). Lead every slide with the <i>impact</i>, then the <i>how</i>. Spend the most time on the “Detection gap” slide — it's the one that lands. If asked something you're unsure of, say “that's Wave Two / next phase” — it's a legitimate, honest answer here.<br><br>
+    <b>Personalize the acknowledgments:</b> the Acknowledgments slide thanks 63 SATS, the CSF team, and your mentors generically. If you'd like to name a specific mentor or manager, open <span class="mono">red-team-assessment-deck.html</span>, find the “My mentors &amp; the CSF team” card, and add the name — then re-export the PDF/PPTX (or just ask me to).
+  </div>
+
+</div>
+</body>
+</html>
