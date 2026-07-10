@@ -27,13 +27,17 @@ security engagement report to a non-technical audience (e.g. your manager).
 
 Also supports touch-swipe on tablets, and each slide is deep-linkable via `#<n>` in the URL.
 
-## Deck structure (19 slides)
+## Deck structure (21 slides)
 
-1. Title · 2. The bottom line · 3. Engagement at a glance · 4. Kill chain ·
-5. Recon · 6. Payload & delivery · 7. Control achieved · **8. The detection gap (key slide)** ·
-9. Business risk · 10. What held · 11. Top 4 recommendations · 12. How the fixes work ·
-13. Risk heatmap · 14. Wave Two intro · 15. BloodHound · 16. AS-REP Roasting ·
-17. Wave Two defenses · 18. Lessons learned · 19. Close & next steps.
+1. Title · 2. Author's note (what this is/isn't) · 3. The bottom line · 4. At a glance ·
+5. Kill chain · 6. Recon · 7. Payload & delivery · 8. Control achieved ·
+**9. The detection gap (key slide)** · 10. Business risk · 11. What held ·
+12. Top 4 recommendations · 13. How the fixes work · 14. Risk heatmap ·
+15. Wave Two intro (planned) · 16. Wave Two escalation plan · 17. Wave Two first two moves ·
+18. Wave Two defenses · 19. Lessons learned · 20. Acknowledgments · 21. Close & next steps.
+
+> Scope note: aligned to the **Wave One report**. Wave One is presented as executed work;
+> Wave Two is framed throughout as a *planned roadmap* (not yet run), matching the report.
 
 ## Notes
 

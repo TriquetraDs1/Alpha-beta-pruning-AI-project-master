@@ -71,12 +71,12 @@ h2.sec{font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var
     <div class="tag">Presenter Briefing · read this first</div>
     <h1>Red Team Assessment — Talk Track</h1>
     <p>Everything you need to present the deck confidently and answer your boss's questions — the story, the numbers, the jargon, and the likely follow-ups.</p>
-    <div class="meta"><span><b>Deck:</b> 19 slides · ~8–10 min</span><span><b>Waves:</b> One (access) + Two (post-exploit)</span><span><b>Target:</b> corp.local, isolated lab</span></div>
+    <div class="meta"><span><b>Deck:</b> 21 slides · ~9–11 min</span><span><b>Waves:</b> One (done) + Two (planned roadmap)</span><span><b>Target:</b> corp.local, isolated lab</span></div>
   </header>
 
   <h2 class="sec">The 20-second pitch (memorize this)</h2>
   <div class="pitch">
-    “I built a small Active Directory lab and attacked it like a real intruder would. In <b>under four minutes</b>, I went from a network scan to <b>full remote control</b> of a Windows workstation — and Windows Defender never noticed, because the machine <b>wasn't even logging what programs ran</b>. The good news: <b>four low-cost fixes</b> close the whole gap. Wave Two then maps where an attacker would go next, so we can fix it before they find it.”
+    “I built an Active Directory lab and attacked it the way a real intruder would. In <b>under four minutes</b>, I went from a network scan to <b>full remote control</b> of a Windows workstation — and Windows Defender never noticed, because the machine <b>wasn't even logging what programs ran</b>. The good news: <b>four low-cost fixes</b> close the whole gap. Wave Two — which I haven't run yet — maps where an attacker would go next, so we can fix it before they find it.”
   </div>
 
   <h2 class="sec">The numbers you must know cold</h2>
@@ -86,32 +86,34 @@ h2.sec{font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var
     <div class="n"><div class="v r">65,533</div><div class="l">Ports the client firewall blocked</div></div>
     <div class="n"><div class="v g">4</div><div class="l">Fixes that close the gap</div></div>
     <div class="n"><div class="v">3&times;</div><div class="l">Times the implant ran, unlogged</div></div>
-    <div class="n"><div class="v">7 / 52 / 2</div><div class="l">Users / groups / PCs mapped in 1s</div></div>
-    <div class="n"><div class="v g">0 paths</div><div class="l">jdoe → Domain Admin (good!)</div></div>
-    <div class="n"><div class="v r">Password123!</div><div class="l">asmith's cracked password</div></div>
+    <div class="n"><div class="v">~2 min</div><div class="l">To build the implant</div></div>
+    <div class="n"><div class="v g">3</div><div class="l">Defenses that held (least-priv, SMB signing, inbound FW)</div></div>
+    <div class="n"><div class="v">4688</div><div class="l">The log that was silent (process creation)</div></div>
   </div>
 
   <h2 class="sec">Slide-by-slide talk track</h2>
   <div class="track">
-    <div class="step"><div class="st">Title</div><div class="say">“This is my red-team engagement for the AD lab — Wave One got me in, Wave Two plans what's next. Everything was in an isolated, authorized lab.”</div></div>
-    <div class="step"><div class="st">The bottom line</div><div class="say">Lead with impact, not method. “One user + one file = full access, in under four minutes, with zero alerts.” Let the four big numbers land.</div></div>
-    <div class="step"><div class="st">At a glance</div><div class="say">Set scope so no one thinks I hacked production. “Sealed lab, fully authorized, Purple Team — every attack I ran, I also checked whether the defenders would catch it.”</div></div>
+    <div class="step"><div class="st">Title</div><div class="say">Warm open. “This is my red-team engagement on an AD lab I built myself. Wave One — getting in — is done; Wave Two is the roadmap. All in an isolated, authorized lab.”</div></div>
+    <div class="step"><div class="st">Before we start (author's note)</div><div class="say">Be honest and human. “I'm an intern, not a certified pentester. This is a learning project in my own lab — no real systems, ever. I'll flag clearly what was done vs. planned.” This candour <b>earns trust</b> for everything after.</div></div>
+    <div class="step"><div class="st">The bottom line</div><div class="say">Lead with impact, not method. “One person, one file — and I was inside. Under four minutes, zero AV alerts.” Let the four numbers land.</div></div>
+    <div class="step"><div class="st">At a glance</div><div class="say">Set scope. “Sealed, authorized lab. Wave One is what I actually ran; Wave Two is planned. Purple Team — every attack, I also checked the logs.”</div></div>
     <div class="step"><div class="st">Kill chain</div><div class="say">Walk the four boxes left to right. Key line: “Inbound was locked down, so I pivoted to the one door left — getting the user to run the file.”</div></div>
     <div class="step"><div class="st">Recon</div><div class="say">Two takeaways: the DC <b>leaked the domain name</b> for free; the workstation firewall was actually <b>strong</b> — which is why I couldn't break in remotely.</div></div>
-    <div class="step"><div class="st">Payload &amp; delivery</div><div class="say">“I built an unsigned implant and the user downloaded and ran it from their Downloads folder. It called home in seconds.” Note: this is the <b>#1 real-world entry vector</b>.</div></div>
-    <div class="step"><div class="st">Control</div><div class="say">“<span class="mono">whoami</span> came back as CORP\jdoe — I had arbitrary command execution as the real user, over an encrypted channel.”</div></div>
-    <div class="step"><div class="st">The detection gap ★</div><div class="say"><b>This is the money slide — slow down.</b> “Defender had no record of the file, and the Security log was empty because Windows doesn't audit process creation by default. A real attacker would go unnoticed for months.”</div></div>
-    <div class="step"><div class="st">Business risk</div><div class="say">Translate to money/scope: every workstation, file shares, email, anything AD controls. “<b>Under 4 minutes to compromise; indefinite to detect.</b>”</div></div>
-    <div class="step"><div class="st">What held</div><div class="say">Shows I'm balanced, not alarmist. “Three things worked: least privilege, SMB signing, and the inbound firewall. The gaps were egress and logging.”</div></div>
-    <div class="step"><div class="st">Top 4 recommendations</div><div class="say">Ordered by easy-vs-impact. #1 (process logging) is <b>free</b>. Emphasize cost: “None of these require new budget.”</div></div>
-    <div class="step"><div class="st">How the fixes work</div><div class="say">“The same attack is blocked three different ways — AppLocker stops it running, Sysmon sees it, egress filtering cuts its phone-home.”</div></div>
-    <div class="step"><div class="st">Risk heatmap</div><div class="say">Point to the red top-right: “The two highest-risk findings are the no-logging and unsigned-execution issues — both closed by fixes #1 and #2.”</div></div>
-    <div class="step"><div class="st">Wave Two intro</div><div class="say">“Wave One was getting in. Wave Two is what an attacker does next — and both techniques work from a normal user account.”</div></div>
-    <div class="step"><div class="st">BloodHound</div><div class="say">“It's Google Maps for attack paths — mapped the whole domain in one second.” Then the <b>good news</b>: “No path from jdoe to Domain Admin. Least privilege is holding.”</div></div>
-    <div class="step"><div class="st">AS-REP Roasting</div><div class="say">“Because there was no direct path, I went after credentials instead. asmith's account let me grab a hash without a password and crack it offline to <span class="mono">Password123!</span>.”</div></div>
-    <div class="step"><div class="st">Wave Two defenses</div><div class="say">Always pair attack with defense. “Each of these has a detection rule and a one-script fix — including ready-made Splunk and Sentinel queries.”</div></div>
-    <div class="step"><div class="st">Lessons learned</div><div class="say">The three memorable ideas: <b>defaults aren't secure</b>, <b>firewalls cut both ways</b>, <b>the Downloads folder is the front line</b>.</div></div>
-    <div class="step"><div class="st">Close</div><div class="say">“Small changes, outsized protection. The fixes are cheap; the risk without them is not.” End on the next-steps timeline.</div></div>
+    <div class="step"><div class="st">Payload &amp; delivery</div><div class="say">“I built an unsigned implant and the user downloaded and ran it from Downloads. It called home in seconds.” This is the <b>#1 real-world entry vector</b>.</div></div>
+    <div class="step"><div class="st">Control</div><div class="say">“<span class="mono">whoami</span> came back as CORP\jdoe — full command execution as the real user, over an encrypted channel.”</div></div>
+    <div class="step"><div class="st">The detection gap ★</div><div class="say"><b>The key slide — slow down, make it personal.</b> “Defender had no record of the file, and the Security log was empty because Windows doesn't audit process creation by default. This is the finding I keep coming back to.”</div></div>
+    <div class="step"><div class="st">Business risk</div><div class="say">Translate to scope: every workstation, file shares, email, anything AD controls. “<b>Under 4 minutes to compromise; indefinite to detect.</b>”</div></div>
+    <div class="step"><div class="st">What held</div><div class="say">Be balanced, not alarmist. “Three things genuinely worked: least privilege, SMB signing, and the inbound firewall. The gaps were egress and logging.”</div></div>
+    <div class="step"><div class="st">Top 4 recommendations</div><div class="say">Ordered by easy-vs-impact. #1 (process logging) is <b>free</b>. Emphasize: “None of these require new budget.”</div></div>
+    <div class="step"><div class="st">How the fixes work</div><div class="say">“The same attack, blocked three different ways — AppLocker stops it running, Sysmon sees it, egress filtering cuts its phone-home.”</div></div>
+    <div class="step"><div class="st">Risk heatmap</div><div class="say">Point to the red top-right: “The two highest-risk findings are no-logging and unsigned-execution — both closed by fixes #1 and #2.”</div></div>
+    <div class="step"><div class="st">Wave Two intro</div><div class="say"><b>Say it plainly:</b> “I haven't run any of this yet — it's the plan. Wave One gave me the foothold; here's where an attacker would go next, and the defenses I'd build alongside.”</div></div>
+    <div class="step"><div class="st">Wave Two · the plan</div><div class="say">Walk the escalation path: map paths (BloodHound) → steal a hash → dump creds → take the domain. Repeat: “None of this ran in Wave One — most of it needs a privileged foothold first.”</div></div>
+    <div class="step"><div class="st">Wave Two · first two moves</div><div class="say">“Why these two first? Both work from just a standard user — exactly the foothold I proved. BloodHound tells me where to aim; AS-REP Roasting is the quick credential win.” (Explaining the technique, not claiming a result.)</div></div>
+    <div class="step"><div class="st">Wave Two defenses</div><div class="say">Pair attack with defense. “Each technique has a detection rule and a one-script fix — including ready-made Splunk and Sentinel queries.”</div></div>
+    <div class="step"><div class="st">Lessons learned</div><div class="say">The three that stuck: <b>default isn't secure</b>, <b>a firewall is only half the story</b>, <b>the Downloads folder is the front line</b>. Say what surprised you.</div></div>
+    <div class="step"><div class="st">Acknowledgments</div><div class="say">Be sincere. Thank 63 SATS &amp; the CSF team for the opportunity and mentorship, and the open-source tools this stood on. Own any mistakes, invite feedback. <i>(Add a mentor's name here if you'd like — see note below.)</i></div></div>
+    <div class="step"><div class="st">Close</div><div class="say">Warm and confident. “Small changes, outsized protection. The fixes are cheap; the risk without them isn't. Happy to dig into any of it.”</div></div>
   </div>
 
   <h2 class="sec">Questions your boss will probably ask</h2>
@@ -121,8 +123,8 @@ h2.sec{font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var
     <details><summary>What's the single most important fix?</summary><p>Turn on <b>Audit Process Creation</b> domain-wide and forward it to something that's monitored. It's essentially free (one Group Policy change) and it's what turned the attack from invisible to fully visible in my test.</p></details>
     <details><summary>How much will this cost / how hard is it?</summary><p>The top fixes use tools already built into Windows and Active Directory — AppLocker, Group Policy, the host firewall, and free Sysmon. The main cost is configuration time and having someone watch the logs, not new licenses.</p></details>
     <details><summary>Could a real attacker actually get a user to run a file?</summary><p>Yes — it's the most common initial-access method in real breaches (phishing attachments, fake installers). That's why blocking execution from Downloads/Temp is so effective: it removes the payoff.</p></details>
-    <details><summary>Why did BloodHound find "no path" — is that bad?</summary><p>It's a <b>good</b> result. It means our lab's permissions are clean — no accidental over-privileged rights a normal user could abuse to become admin. It's a baseline worth keeping.</p></details>
-    <details><summary>How is Wave Two different from Wave One?</summary><p>Wave One = getting a foothold (initial access). Wave Two = what you do <i>after</i> — mapping the domain and stealing credentials to escalate. Wave Two is currently a documented plan/roadmap for the next phase.</p></details>
+    <details><summary>Did you actually run Wave Two?</summary><p>No — and I'm careful to say so. Wave Two (BloodHound, AS-REP Roasting, and beyond) is the <b>documented roadmap</b> for the next phase. Most of it needs a privileged foothold first. The deck shows the plan and the defenses I'd build alongside it, not results.</p></details>
+    <details><summary>How is Wave Two different from Wave One?</summary><p>Wave One = getting a foothold (initial access) — that's the work I actually did. Wave Two = what an attacker does <i>after</i>: mapping the domain and stealing credentials to escalate. It's planned, not executed.</p></details>
     <details><summary>Is this a certified penetration test?</summary><p>No — it's a self-built intern learning project written in the style of a real report. The methodology mirrors professional VAPT, but it's not a formal certified assessment.</p></details>
   </div>
 
@@ -149,7 +151,8 @@ h2.sec{font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var
   </div>
 
   <div class="flag" style="margin-top:34px">
-    <b>Delivery tips:</b> Open the deck full-screen (press <span class="mono">F</span>). Lead every slide with the <i>impact</i>, then the <i>how</i>. Spend the most time on the “Detection gap” slide — it's the one that lands. If asked something you're unsure of, say “that's Wave Two / next phase” — it's a legitimate, honest answer here.
+    <b>Delivery tips:</b> Open the deck full-screen (press <span class="mono">F</span>). Lead every slide with the <i>impact</i>, then the <i>how</i>. Spend the most time on the “Detection gap” slide — it's the one that lands. If asked something you're unsure of, say “that's Wave Two / next phase” — it's a legitimate, honest answer here.<br><br>
+    <b>Personalize the acknowledgments:</b> the Acknowledgments slide thanks 63 SATS, the CSF team, and your mentors generically. If you'd like to name a specific mentor or manager, open <span class="mono">red-team-assessment-deck.html</span>, find the “My mentors &amp; the CSF team” card, and add the name — then re-export the PDF/PPTX (or just ask me to).
   </div>
 
 </div>

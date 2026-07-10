@@ -291,7 +291,7 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
       </div>
     </div>
     <h1>Red Team Security<br>Assessment</h1>
-    <div class="strap">From first network scan to full remote control of a domain workstation — <b>and what it takes to stop it.</b> Wave One &amp; Wave Two engagement report.</div>
+    <div class="strap">I built an Active Directory lab and attacked it the way a real intruder would — from the first scan to full control of a workstation. Here's what happened, what it means, and <b>how we'd stop it.</b> <span style="color:var(--faint)">Wave One, with the roadmap for Wave Two.</span></div>
     <div class="metarow">
       <div class="m"><div class="k">Analyst</div><div class="v">Kshitij Bhatt · Security Eng. Intern</div></div>
       <div class="m"><div class="k">Target</div><div class="v">corp.local (host-only lab)</div></div>
@@ -300,10 +300,32 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
     </div>
   </section>
 
+  <!-- ============ AUTHOR'S NOTE ============ -->
+  <section class="slide" data-title="Before we start">
+    <span class="kicker">A quick, honest note before we start</span>
+    <h2 class="headline">What this is — and what it isn't</h2>
+    <div class="content split w6040">
+      <div class="vcenter">
+        <p class="lede" style="margin-bottom:20px">This is a home lab I built and broke into myself, as part of learning Active Directory security during my internship. I'm an intern, not a certified penetration tester — so I've tried to write it the way a real report would look, and to be upfront where I'm still learning.</p>
+        <div class="callout c">Everything you'll see happened in <b>my own isolated, authorized lab</b>. No real systems, no real data, nobody's production environment — ever.</div>
+      </div>
+      <div class="vcenter">
+        <div class="card"><div class="ct">How to read this</div>
+          <ul class="clean" style="margin-top:4px">
+            <li>Plain English first — <b>jargon is explained</b> as it comes up</li>
+            <li>Every claim ties back to something I <b>actually observed</b></li>
+            <li>I'll flag clearly what was <b>done</b> vs. what's <b>planned</b> (Wave Two)</li>
+            <li>Where I'm unsure, I say so</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 2. TL;DR ============ -->
   <section class="slide" data-title="The headline">
-    <span class="kicker danger">The bottom line</span>
-    <h2 class="headline">One employee running one file = full remote access.</h2>
+    <span class="kicker danger">The bottom line, up front</span>
+    <h2 class="headline">One person, one file — and I was inside.</h2>
     <div class="content">
       <div class="grid g4" style="margin-bottom:26px">
         <div class="card stat accent"><div class="num c">&lt;4<span style="font-size:26px"> min</span></div><div class="lab">Zero to live C2 session</div></div>
@@ -311,18 +333,18 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
         <div class="card stat danger"><div class="num r">3&times;</div><div class="lab">Malware ran — logged nothing*</div></div>
         <div class="card stat good"><div class="num g">4</div><div class="lab">Fixes that close the gap</div></div>
       </div>
-      <div class="callout">In a real network with this exact configuration, an attacker who tricks <b>one</b> user into opening a file gains <b class="hl-r">persistent, encrypted control</b> of the machine — and, because nothing was being logged, could stay <b>invisible for months.</b></div>
-      <p style="color:var(--faint); font-size:15px; margin-top:16px">* Process-creation logging is <b>off by default on Windows</b>. The first three executions left no trace until auditing was manually switched on.</p>
+      <div class="callout">Put this on a real network and the story is the same: trick <b>one</b> person into opening a file, and you've got <b class="hl-r">persistent, encrypted control</b> of their machine. And because nothing was being logged, you could sit there <b>unnoticed for months.</b> That last part is what worried me most.</div>
+      <p style="color:var(--faint); font-size:15px; margin-top:16px">* Windows doesn't record what programs run <b>by default</b>. My first three runs of the malware left no trace at all — until I switched auditing on myself.</p>
     </div>
   </section>
 
   <!-- ============ 3. ENGAGEMENT AT A GLANCE ============ -->
   <section class="slide" data-title="At a glance">
-    <span class="kicker">Engagement at a glance</span>
-    <h2 class="headline">What we tested, and how</h2>
+    <span class="kicker">The engagement at a glance</span>
+    <h2 class="headline">What I set out to do, and how</h2>
     <div class="content grid g3">
-      <div class="card"><div class="ct">Scope — Wave One</div><div class="big">Initial Access</div><p>Get in and hold a foothold as a normal user. Recon → payload → delivery → command-and-control.</p></div>
-      <div class="card"><div class="ct">Scope — Wave Two</div><div class="big">Post-Exploitation</div><p>From that foothold: map the domain (BloodHound) and steal credentials (AS-REP Roasting).</p></div>
+      <div class="card accent"><div class="ct">Wave One — done</div><div class="big">Initial Access</div><p>Get in and hold a foothold as a normal user. Recon → payload → delivery → command-and-control. This is what I actually ran.</p></div>
+      <div class="card"><div class="ct">Wave Two — planned</div><div class="big">Post-Exploitation</div><p>The roadmap from here: map the domain (BloodHound) and test credential theft (AS-REP Roasting). <b>Not run yet.</b></p></div>
       <div class="card"><div class="ct">Environment</div><div class="big">Sealed lab</div><p>Host-only network <span class="mono">192.168.56.0/24</span>, no internet route, fully authorized. No real systems touched.</p></div>
       <div class="card accent"><div class="ct">Method</div><div class="big">Purple Team</div><p>Attack → check the logs → tune defenses → repeat. Every offensive test produces a measurable defensive fix.</p></div>
       <div class="card"><div class="ct">Framework</div><div class="big">MITRE ATT&amp;CK</div><p>Every step mapped to a known adversary technique, so findings map to industry detections.</p></div>
@@ -430,13 +452,13 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
 
   <!-- ============ 8. THE DETECTION GAP ============ -->
   <section class="slide" data-title="The detection gap">
-    <span class="kicker danger">The finding that matters most</span>
+    <span class="kicker danger">The part that genuinely surprised me</span>
     <h2 class="headline">The attack was invisible</h2>
     <div class="content grid g2" style="align-content:center">
       <div class="card danger stat"><div class="ct">Windows Defender</div><div class="num r" style="font-size:40px">No record</div><p style="margin-top:12px">The implant downloaded, ran, and beaconed three times. Defender's history shows <b>no entry for the file at all</b>. Never quarantined, never flagged.</p></div>
       <div class="card danger stat"><div class="ct">Security Event Log</div><div class="num r" style="font-size:40px">Empty</div><p style="margin-top:12px">Process-creation auditing was <b>OFF by default</b>. The first three runs generated <b>zero</b> Event&nbsp;4688 records — until auditing was manually enabled.</p></div>
       <div style="grid-column:1/-1">
-        <div class="callout"><b>Why this is the headline finding:</b> a Windows machine out of the box doesn't log what programs run. A real attacker gets <b class="hl-r">weeks or months</b> of undetected access. The fix costs nothing — a single Group Policy change.</div>
+        <div class="callout"><b>Why this is the finding I keep coming back to:</b> a Windows machine out of the box doesn't log what programs run. That's not a bug I found — it's the default. It's what would give a real attacker <b class="hl-r">weeks or months</b> of quiet access. And the fix costs nothing — a single Group Policy change.</div>
       </div>
     </div>
   </section>
@@ -471,7 +493,7 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
 
   <!-- ============ 10. WHAT HELD ============ -->
   <section class="slide" data-title="What held">
-    <span class="kicker good">A fair assessment — what worked</span>
+    <span class="kicker good">Credit where credit's due</span>
     <h2 class="headline">Three defenses that did hold</h2>
     <div class="content grid g3" style="align-content:center">
       <div class="card good"><div class="ct">Least Privilege</div><p>As <span class="mono">jdoe</span> we <b>could not</b> change the audit policy or read the Security log — those needed an admin. User separation worked correctly.</p></div>
@@ -536,66 +558,51 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
   <section class="slide cover" data-title="Wave Two" style="background:radial-gradient(900px 520px at 80% 20%, rgba(156,140,255,0.16), transparent 60%), linear-gradient(180deg,#0b0f1e,#070911)">
     <div class="brandrow"><div class="logo" style="background:linear-gradient(135deg,var(--violet),var(--blue))">2</div><div class="who">Wave Two · Post-Exploitation Roadmap</div></div>
     <h1 style="font-size:60px">Where this goes next</h1>
-    <div class="strap">With a standard-user foothold, the next questions are <b>“what can I reach?”</b> and <b>“how fast can I escalate?”</b> Two techniques — neither needs admin rights, neither trips a lockout.</div>
+    <div class="strap">Wave One got me a foothold. Wave Two asks the obvious follow-ups: <b>“what can I reach from here?”</b> and <b>“how fast could I escalate?”</b> <span class="hl-w">I haven't run any of this yet</span> — the rest of this section is the plan, and the defenses I'd build alongside it.</div>
     <div class="metarow">
-      <div class="m"><div class="k">Technique 1</div><div class="v">BloodHound — map every attack path</div></div>
-      <div class="m"><div class="k">Technique 2</div><div class="v">AS-REP Roasting — steal &amp; crack a hash</div></div>
+      <div class="m"><div class="k">First step</div><div class="v">BloodHound — map every attack path</div></div>
+      <div class="m"><div class="k">Then</div><div class="v">AS-REP Roasting — test credential theft</div></div>
+      <div class="m"><div class="k">Status</div><div class="v" style="color:var(--warn)">Planned · not executed</div></div>
     </div>
   </section>
 
-  <!-- ============ 15. BLOODHOUND ============ -->
-  <section class="slide" data-title="BloodHound">
-    <span class="kicker" style="color:var(--violet)"><span></span>Wave Two · Technique 1</span>
-    <h2 class="headline">BloodHound — Google Maps for attack paths</h2>
-    <div class="content split">
-      <div class="vcenter">
-        <p class="lede" style="margin-bottom:18px">One query maps every user, group, and permission into a graph, then finds the shortest path from <span class="mono">jdoe</span> to <b>Domain Admin</b> — turning days of manual work into a picture read in minutes.</p>
-        <div class="grid g4" style="gap:14px">
-          <div class="card stat" style="padding:16px"><div class="num" style="font-size:34px">7</div><div class="lab">users</div></div>
-          <div class="card stat" style="padding:16px"><div class="num" style="font-size:34px">52</div><div class="lab">groups</div></div>
-          <div class="card stat" style="padding:16px"><div class="num" style="font-size:34px">2</div><div class="lab">computers</div></div>
-          <div class="card stat" style="padding:16px"><div class="num c" style="font-size:34px">1s</div><div class="lab">to map all</div></div>
-        </div>
+  <!-- ============ 15. POST-EXPLOIT KILL CHAIN (PLANNED) ============ -->
+  <section class="slide" data-title="Wave Two · the plan">
+    <span class="kicker" style="color:var(--violet)"><span></span>Wave Two · the escalation plan</span>
+    <h2 class="headline">From a normal user to Domain Admin</h2>
+    <div class="content" style="display:flex; flex-direction:column; justify-content:center">
+      <div class="chain">
+        <div class="phase" style="border-color:rgba(156,140,255,.4)"><div class="n" style="color:var(--violet)">STEP 1</div><h4>Map paths</h4><p>BloodHound charts every privilege route from <span class="mono">jdoe</span> toward admin.</p></div>
+        <div class="arrow">→</div>
+        <div class="phase" style="border-color:rgba(156,140,255,.4)"><div class="n" style="color:var(--violet)">STEP 2</div><h4>Steal a hash</h4><p>AS-REP Roasting / Kerberoasting to grab a crackable credential.</p></div>
+        <div class="arrow">→</div>
+        <div class="phase" style="border-color:rgba(156,140,255,.4)"><div class="n" style="color:var(--violet)">STEP 3</div><h4>Dump creds</h4><p>Pull secrets from LSASS on the workstation.</p></div>
+        <div class="arrow">→</div>
+        <div class="phase gap"><div class="n">STEP 4</div><h4>Take the domain</h4><p>Use a recovered admin credential to DCSync or forge a Golden Ticket.</p></div>
       </div>
-      <div class="vcenter">
-        <div class="card good"><div class="ct good" style="color:var(--good)">Result — a good finding</div>
-          <div class="big">No path found</div>
-          <p>Pathfinding from <span class="mono">jdoe</span> → Domain Admins returned <b>no routes</b>. Least privilege is holding — no accidental <span class="mono">GenericAll</span>/<span class="mono">WriteDacl</span> to abuse.</p>
-          <p style="margin-top:12px; color:var(--muted)">So escalation must pivot to <b>credential theft</b> → next slide.</p>
-        </div>
-        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
-          <span class="pill att">T1087.002</span><span class="pill att">T1069.002</span><span class="pill att">TA0007 Discovery</span>
-        </div>
+      <div class="grid g2" style="margin-top:26px">
+        <div class="callout c" style="border-color:var(--violet); background:rgba(156,140,255,.08)">Each step is documented with the <b>detection Event ID</b> it should trigger — so the blue-team work grows in step with the attacks. That's the whole point of Purple Teaming.</div>
+        <div class="callout" style="border-color:var(--warn); background:rgba(250,178,25,.07)"><b>To be clear:</b> none of this ran in Wave One. Most of it needs a privileged foothold first. <b>8 detailed scenarios</b> are written up in the purple-team guide, ready to execute.</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 16. AS-REP ROASTING ============ -->
-  <section class="slide" data-title="AS-REP Roasting">
-    <span class="kicker" style="color:var(--violet)"><span></span>Wave Two · Technique 2</span>
-    <h2 class="headline">AS-REP Roasting — a password without logging in</h2>
+  <!-- ============ 16. THE TWO FIRST TECHNIQUES (PLANNED) ============ -->
+  <section class="slide" data-title="Wave Two · first two moves">
+    <span class="kicker" style="color:var(--violet)"><span></span>Wave Two · the first two moves</span>
+    <h2 class="headline">Why these two come first</h2>
     <div class="content split">
       <div class="vcenter">
-        <p class="lede" style="margin-bottom:16px">Accounts with <b>pre-authentication disabled</b> will hand out a hash to anyone who asks — no password needed. Take it offline, crack it against a wordlist. <b class="hl-r">No lockout, no admin, near-silent.</b></p>
-        <ul class="clean r">
-          <li>Only a <b>username</b> is needed to request the hash</li>
-          <li>Cracking happens <b>entirely offline</b> — zero network noise</li>
-          <li>Weak password + no pre-auth = a <b>critical backdoor</b></li>
-        </ul>
-        <div style="margin-top:10px"><span class="pill att">T1558.004 · AS-REP Roasting</span></div>
-      </div>
-      <div class="vcenter">
-        <div class="term">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div><span class="p">$</span> <span class="cmd">GetNPUsers.py corp.local/ -usersfile users.txt</span></div>
-          <div class="g">jdoe, admin_install → PREAUTH set ✓ (safe)</div>
-          <div class="r">asmith → $krb5asrep$23$asmith@CORP...</div>
-          <div style="margin-top:12px"><span class="p">$</span> <span class="cmd">hashcat -m 18200 asrep.hash rockyou.txt</span></div>
-          <div class="g">Cracked: asmith : <span class="w">Password123!</span></div>
-          <div style="margin-top:12px"><span class="p">$</span> <span class="cmd">crackmapexec smb .100 -u asmith -p ...</span></div>
-          <div class="g">[+] STATUS_SUCCESS — valid creds</div>
+        <div class="card" style="border-color:rgba(156,140,255,.35)"><div class="ct" style="color:var(--violet)">1 · BloodHound</div><div class="big">Google Maps for attack paths</div><p>Queries the whole directory into a graph and finds the shortest route from <span class="mono">jdoe</span> to Domain Admin — minutes instead of days of manual digging. It tells me <b>where to aim</b> before I spend effort anywhere.</p>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap"><span class="pill att">T1087.002</span><span class="pill att">T1069.002</span><span class="pill att">TA0007</span></div>
         </div>
       </div>
+      <div class="vcenter">
+        <div class="card" style="border-color:rgba(156,140,255,.35)"><div class="ct" style="color:var(--violet)">2 · AS-REP Roasting</div><div class="big">A password without logging in</div><p>If an account has pre-authentication turned off, the domain will hand out a crackable hash to <b>anyone who just asks</b> — no password, no admin, no lockout. Crack it offline and you've got real credentials.</p>
+          <div style="margin-top:12px"><span class="pill att">T1558.004 · AS-REP Roasting</span></div>
+        </div>
+      </div>
+      <div style="grid-column:1/-1"><div class="callout" style="border-color:var(--warn); background:rgba(250,178,25,.07)">Both need nothing more than a standard user account — exactly the foothold I already proved in Wave One. That's why they're the natural next step.</div></div>
     </div>
   </section>
 
@@ -613,12 +620,27 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
 
   <!-- ============ 18. LESSONS ============ -->
   <section class="slide" data-title="Lessons learned">
-    <span class="kicker">Lessons learned</span>
-    <h2 class="headline">Three things a textbook won't tell you</h2>
+    <span class="kicker">What this actually taught me</span>
+    <h2 class="headline">Three things that stuck with me</h2>
     <div class="content grid g3" style="align-content:center">
-      <div class="card pad-l accent"><div class="stat"><div class="num c" style="font-size:40px">01</div></div><div class="big" style="margin-top:14px">Defaults ≠ secure</div><p>Windows ships with process auditing <b>OFF</b>. The attack ran blind three times. The fix is one free GPO.</p></div>
-      <div class="card pad-l accent"><div class="stat"><div class="num c" style="font-size:40px">02</div></div><div class="big" style="margin-top:14px">Firewalls cut both ways</div><p>Inbound was blocked — great. But <b>outbound was wide open</b>. You need egress filtering too.</p></div>
-      <div class="card pad-l accent"><div class="stat"><div class="num c" style="font-size:40px">03</div></div><div class="big" style="margin-top:14px">The Downloads folder is the front line</div><p>Most ransomware &amp; APT intrusions start with a user running a file from Downloads. AppLocker is free and stops it.</p></div>
+      <div class="card pad-l accent"><div class="stat"><div class="num c" style="font-size:40px">01</div></div><div class="big" style="margin-top:14px">Default ≠ secure</div><p>Windows ships with process auditing <b>OFF</b>. My attack ran blind three times before I even noticed. The fix is one free setting — that gap surprised me.</p></div>
+      <div class="card pad-l accent"><div class="stat"><div class="num c" style="font-size:40px">02</div></div><div class="big" style="margin-top:14px">A firewall is only half the story</div><p>Inbound was locked down beautifully. But <b>outbound was wide open</b>, so my malware phoned home freely. Both directions matter.</p></div>
+      <div class="card pad-l accent"><div class="stat"><div class="num c" style="font-size:40px">03</div></div><div class="big" style="margin-top:14px">The Downloads folder is the front line</div><p>Most real intrusions start with someone running a file from Downloads. Blocking that costs nothing — and it would have stopped me cold.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ACKNOWLEDGMENTS ============ -->
+  <section class="slide" data-title="Acknowledgments">
+    <span class="kicker good">Acknowledgments</span>
+    <h2 class="headline">Thank you</h2>
+    <div class="content">
+      <p class="lede" style="margin-bottom:26px">This project was a steep, genuinely enjoyable learning curve — and I didn't climb it alone.</p>
+      <div class="grid g3">
+        <div class="card good"><div class="ct good" style="color:var(--good)">63 SATS · Cyber Security Force</div><p>For the internship, the lab freedom to break things safely, and a front-row seat to how real offensive and defensive security is actually practised.</p></div>
+        <div class="card accent"><div class="ct">My mentors &amp; the CSF team</div><p>For the patient guidance, the code and report reviews, and for pushing me to explain the <i>why</i> — not just the <i>how</i> — behind every step.</p></div>
+        <div class="card"><div class="ct">The open-source community</div><p>This ran on the shoulders of <span class="mono">nmap</span>, <span class="mono">Sliver</span>, <span class="mono">BloodHound</span>, <span class="mono">Impacket</span>, <span class="mono">Sysmon</span> &amp; <span class="mono">Hashcat</span> — and the people who maintain them.</p></div>
+      </div>
+      <p style="margin-top:26px; color:var(--ink-soft); font-size:19px">And to <b>everyone taking the time to read this</b> — thank you. Any mistakes here are my own, and I'd genuinely welcome the feedback.</p>
     </div>
   </section>
 
@@ -626,7 +648,7 @@ kbd{font-family:var(--mono); background:var(--panel); border:1px solid var(--pan
   <section class="slide cover" data-title="Close" style="background:radial-gradient(900px 520px at 80% 15%, rgba(46,230,166,0.14), transparent 60%), linear-gradient(180deg,#0a1320,#070a11)">
     <div class="brandrow"><div class="logo" style="background:linear-gradient(135deg,var(--good),var(--cyan))">✓</div><div class="who">Summary &amp; next steps</div></div>
     <h1 style="font-size:58px">Small changes,<br>outsized protection.</h1>
-    <div class="strap">The engagement proved a fast, quiet compromise is possible <b>today</b> — and that the <b class="hl-g">four fixes</b> close it at near-zero cost. Wave Two shows the roadmap defenders should map before an attacker does.</div>
+    <div class="strap">The big takeaway I'd leave you with: a fast, quiet compromise is genuinely possible <b>today</b> — but the <b class="hl-g">four fixes</b> close it at almost no cost. Wave Two is the map I'd want us to walk before an attacker does. Happy to dig into any of it.</div>
     <div class="metarow">
       <div class="m"><div class="k">Immediate</div><div class="v">Enable process auditing + SIEM</div></div>
       <div class="m"><div class="k">This quarter</div><div class="v">AppLocker + egress filtering</div></div>
